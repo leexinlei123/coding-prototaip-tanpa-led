@@ -1,0 +1,23 @@
+int sensorPin = A0;   // MQ-2 di pin A0
+int buzzerPin = 9;    // Buzzer di pin 9
+int sensorValue = 0;
+int threshold = 400;  // Ubah ikut keperluan
+
+void setup() {
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensorValue = analogRead(sensorPin); // Baca nilai sensor
+  Serial.print("Bacaan Gas: ");
+  Serial.println(sensorValue);
+
+  if (sensorValue > threshold) {
+    digitalWrite(buzzerPin, HIGH); // Buzzer ON
+  } else {
+    digitalWrite(buzzerPin, LOW);  // Buzzer OFF
+  }
+
+  delay(500);
+}
